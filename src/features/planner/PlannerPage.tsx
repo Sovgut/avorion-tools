@@ -139,7 +139,7 @@ function DesktopPlanner() {
           <div style={{ minWidth: 0 }}>
             {plan.tab && <TabTitle id={plan.tab.id} name={plan.tab.name} />}
             <div className={s.meta}>
-              {t('{n} turret types', { n: plan.turrets.length })} · {t('{n} counted in estimate', { n: plan.enabled.length })}
+              {t('{n} turret types', { n: plan.turrets.length })}, {t('{n} counted in estimate', { n: plan.enabled.length })}
             </div>
           </div>
           <Button variant="primary" onClick={() => setAddOpen((o) => !o)} aria-expanded={addOpen}>
@@ -514,7 +514,7 @@ function MobilePlanner() {
         <div className={s.mHeadText}>
           <div className={s.mTabTitle}>{plan.tab?.name}</div>
           <div className={s.mMeta}>
-            {t('{n} turret types', { n: plan.turrets.length })} · {t('{n} counted in estimate', { n: plan.enabled.length })}
+            {t('{n} turret types', { n: plan.turrets.length })}, {t('{n} counted in estimate', { n: plan.enabled.length })}
           </div>
         </div>
         {plan.tab && (
@@ -560,11 +560,11 @@ function MobilePlanner() {
           <div className={s.mSummaryText}>
             <FitText className={s.mAvg} text={`≈ ${fmt(plan.estimate)}`} max={20} />
             <div className={s.mRange}>
-              ×{fmt2(plan.priceFactor)} · {fmt2(plan.volume)} m³
+              ×{fmt2(plan.priceFactor)}, {fmt2(plan.volume)} m³
             </div>
           </div>
           <span className={s.mCargoBadge}>
-            {t('Cargo')} · {plan.rows.filter((r) => r.buy > 0).length}
+            {t('Cargo')} ({plan.rows.filter((r) => r.buy > 0).length})
           </span>
         </button>
       </div>
@@ -592,7 +592,7 @@ function MobileTurretCard({ turret, open, onToggle }: { turret: PlannedTurret; o
           <div style={{ minWidth: 0 }}>
             <div className={s.mCardName}>{gt.turret(turret.type)}</div>
             <div className={s.mCardMeta}>
-              ×{turret.qty} · {turret.x}:{turret.y}
+              ×{turret.qty}, {t('sector')} {turret.x}:{turret.y}
             </div>
           </div>
         </button>

@@ -168,7 +168,7 @@ export function TurretPicker() {
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div className={`label ${s.listHead}`}>
                 <span>
-                  {t('NEEDS')} · {p.selected.ingredients.length} {t('COMMODITIES')}
+                  {t('NEEDS')}: {p.selected.ingredients.length} {t('COMMODITIES')}
                 </span>
                 <span>{t('PRICE')}</span>
               </div>
@@ -249,7 +249,7 @@ export function MobileTurretPicker() {
             <GameIcon src={iconUrl(p.selected.icon)} size={24} color="var(--c-accent)" />
             <span>{gt.turret(p.selected.id)}</span>
             <span className={s.small}>
-              {p.selected.ingredients.length} · {t('commodities')}
+              {p.selected.ingredients.length} {t('commodities')}
             </span>
           </div>
           <TextInput

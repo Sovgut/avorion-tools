@@ -90,13 +90,13 @@ export function GlobalSearch({ mobile }: { mobile?: boolean }) {
           )}
           {mobile && (
             <div className={`label ${s.mCount}`}>
-              {t('COMMODITY')} · {rows.length}
+              {t('COMMODITY')} ({rows.length})
             </div>
           )}
           {!mobile && (
             <div className={`label ${s.grid} ${s.colHead}`}>
               <span>
-                {t('COMMODITY')} · {rows.length}
+                {t('COMMODITY')} ({rows.length})
               </span>
               <span className={s.right}>{t('PRICE')}</span>
               <span className={s.right}>{t('VOLUME')}</span>

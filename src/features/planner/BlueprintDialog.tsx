@@ -48,17 +48,17 @@ export function BlueprintDialog() {
   };
 
   return (
-    <Dialog open={open} onClose={close} title={def ? `${gt.turret(def.id)} · ${t('blueprints')}` : t('Blueprints')}>
+    <Dialog open={open} onClose={close} title={def ? `${gt.turret(def.id)}: ${t('blueprints')}` : t('Blueprints')}>
       {open && (
         <div className={s.wrap}>
           <div className={s.head}>
             <GameIcon src={iconUrl(def.icon)} size={32} color="var(--c-accent)" />
             <div style={{ flex: 1 }}>
               <div className={s.title}>
-                {gt.turret(def.id)} · {t('blueprints')}
+                {gt.turret(def.id)}: {t('blueprints')}
               </div>
               <div className={s.sub}>
-                {tab?.name} · ×{turret.qty}
+                {tab?.name} (×{turret.qty})
               </div>
             </div>
             <IconButton label={t('Cancel')} onClick={close} />
@@ -70,7 +70,7 @@ export function BlueprintDialog() {
             onChange={(mode) => dispatch(uiActions.openBlueprints({ turretId: turret.id, mode }))}
             options={[
               { value: 'save', label: t('Save current') },
-              { value: 'saved', label: `${t('Saved')} · ${list.length}` },
+              { value: 'saved', label: `${t('Saved')} (${list.length})` },
             ]}
           />
           {state.mode === 'save' ? (
@@ -140,12 +140,12 @@ export function BlueprintDialog() {
                         {b.name}
                       </div>
                       <div className={s.itemSum}>
-                        {t(r.name)} · {def.ingredients.map((i) => b.counts[i.good] ?? 0).join(' · ')}
+                        {t(r.name)}: {def.ingredients.map((i) => b.counts[i.good] ?? 0).join(', ')}
                       </div>
                       {(b.price !== undefined || b.x !== undefined) && (
                         <div className={s.itemSum}>
                           {b.price !== undefined && `¢${fmt(b.price)}`}
-                          {b.price !== undefined && b.x !== undefined && ' · '}
+                          {b.price !== undefined && b.x !== undefined && ', '}
                           {b.x !== undefined && `${t('sector')} ${b.x}:${b.y}`}
                         </div>
                       )}

@@ -5,7 +5,7 @@ const SITE = 'Avorion Tools';
 /** The browser tab title: the page's own name, then the site. */
 export function useDocumentTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} · ${SITE}` : SITE;
+    document.title = title ? `${title} - ${SITE}` : SITE;
   }, [title]);
 }
 

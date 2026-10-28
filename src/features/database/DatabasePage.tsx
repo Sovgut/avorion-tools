@@ -46,7 +46,7 @@ export function DatabasePage() {
   );
 }
 
-/** "Acid · Database" for an open item, "Database" for the list. */
+/** "Acid (Database)" for an open item, "Database" for the list. */
 function useItemTitle(section: Section, id: string | undefined) {
   const t = useT();
   const gt = useGameText();
@@ -60,7 +60,7 @@ function useItemTitle(section: Section, id: string | undefined) {
       : station
         ? gt.station(station)
         : gt.text(consumerById.get(id)?.name ?? '');
-  return name ? `${name} · ${t('Database')}` : t('Database');
+  return name ? `${name} (${t('Database')})` : t('Database');
 }
 
 function ListPane({ section, current, mobile }: { section: Section; current?: string; mobile?: boolean }) {
